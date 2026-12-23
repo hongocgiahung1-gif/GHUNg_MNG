@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4eb">
+  <meta name="description" content="Không gian quản lý dự án cá nhân của Hồ Ngọc Gia Hưng.">
+  <title>Hưng Workspace | Quản lý dự án</title>
+  <link rel="stylesheet" href="styles.css?v=project-status">
+  <script src="app.js?v=project-status" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#tong-quan">
+        <span class="brand-mark" data-icon="leaf"></span>
+        <strong>Hưng Workspace</strong>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#du-an">Dự án</a>
+        <a href="#ho-so">Hồ sơ</a>
+      </nav>
+      <div class="header-actions">
+        <label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Tìm dự án..." aria-label="Tìm dự án"><kbd>Ctrl K</kbd></label>
+        <a class="avatar" href="#ho-so" aria-label="Hồ sơ Hồ Ngọc Gia Hưng">GH</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+        <section class="hero" id="hero" aria-labelledby="welcome">
+          <div class="hero-content">
+            <p class="eyebrow"><span data-icon="sun"></span> BẢNG LÀM VIỆC CÁ NHÂN</p>
+            <h1 id="welcome">Xin chào!</h1>
+            <p>Quản lý các dự án cá nhân, theo dõi trạng thái và hạn hoàn thành.</p>
+            <button type="button" class="button primary" data-new><span data-icon="plus"></span> Tạo dự án</button>
+          </div>
+        </section>
+        <section class="stats" id="stats" aria-label="Thống kê dự án"></section>
+        <section id="project-section" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <div><h2 id="projects-title">Dự án của tôi</h2><p id="projects-description">Theo dõi trạng thái các dự án cá nhân.</p></div>
+            <button class="button secondary" type="button" data-new><span data-icon="plus"></span> Thêm dự án</button>
+          </div>
+          <div class="toolbar">
+            <div class="filters" id="filters" role="group" aria-label="Lọc trạng thái">
+              <button type="button" data-filter="all">Tất cả</button>
+              <button type="button" data-filter="active">Đang thực hiện</button>
+              <button type="button" data-filter="done">Hoàn thành</button>
+            </div>
+            <label class="sort"><span data-icon="sort"></span><select id="sort" aria-label="Sắp xếp dự án"><option value="updated">Cập nhật gần đây</option><option value="name">Tên dự án</option><option value="due">Hạn gần nhất</option></select></label>
+          </div>
+          <div id="projects" class="projects"></div>
+          <p class="sr-only" id="results" role="status"></p>
+        </section>
+        <section id="profile-section" hidden aria-labelledby="profile-title">
+          <div class="profile-layout">
+            <div class="profile-intro">
+              <div class="profile-monogram" aria-hidden="true">GH</div>
+              <p class="profile-kicker">HỒ SƠ CÁ NHÂN</p>
+              <h1 id="profile-title">Hồ Ngọc<br> Gia Hưng</h1>
+              <p>Mình xây dựng các ứng dụng từ dữ liệu, từ phân loại bằng SVM đến dự báo chất lượng không khí và gợi ý phim.</p>
+            </div>
+            <div class="profile-grid">
+              <section class="profile-card" aria-labelledby="contact-title">
+                <h2 id="contact-title">Liên hệ</h2>
+                <dl class="contact-details">
+                  <div><dt>Email</dt><dd>hongocgiahung1@gmail.com</dd></div>
+                  <div><dt>Điện thoại</dt><dd>0356992127</dd></div>
+                </dl>
+              </section>
+              <section class="profile-card" aria-labelledby="skills-title">
+                <h2 id="skills-title">Kỹ năng</h2>
+                <ul class="profile-skills">
+                  <li>Phân loại bằng SVM</li>
+                  <li>Đánh giá mô hình</li>
+                  <li>Dự báo chuỗi thời gian</li>
+                  <li>Trực quan hóa dữ liệu</li>
+                  <li>Lọc cộng tác</li>
+                  <li>Xây dựng ứng dụng web</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <form id="project-form">
+      <div class="dialog-heading"><h2 id="editor-heading">Tạo dự án</h2><button class="icon-button" type="button" data-close aria-label="Đóng"><span data-icon="close"></span></button></div>
+      <label>Tên dự án <input name="name" maxlength="100" required autofocus></label>
+      <label>Mô tả <textarea name="description" maxlength="500" rows="3"></textarea></label>
+      <div class="field-row">
+        <label>Trạng thái <select name="status"><option value="active">Đang thực hiện</option><option value="done">Hoàn thành</option></select></label>
+        <label>Hạn hoàn thành <input name="due" type="date"></label>
+      </div>
+      <label>Liên kết dự án <input name="url" type="url" placeholder="https://..."></label>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-close>Hủy</button><button class="button primary" type="submit">Lưu dự án</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="confirm-delete" aria-labelledby="delete-title">
+    <div class="dialog-heading"><h2 id="delete-title">Xóa dự án?</h2><button class="icon-button" type="button" data-close aria-label="Đóng"><span data-icon="close"></span></button></div>
+    <p id="delete-message"></p>
+    <div class="dialog-actions"><button class="button secondary" type="button" autofocus data-close>Hủy</button><button type="button" class="button danger" id="delete-project">Xóa dự án</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
